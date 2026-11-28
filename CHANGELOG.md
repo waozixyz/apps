@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Use the published native TSX compiler and GPU-resident Kryon image lifecycle
+  through one locked widget graph for the controller and application hosts.
+
 - Align the normal published graph to Ziran ef3f600d, Kryon 04a6d240 and Mesh Client 57ea3dc3; keep the existing default Mesh behavior.
 
 - Align the published compiler (ef3f600d) and Kryon (6dd57498) pins so TSX consumers resolve one shared widget and Session type graph.
