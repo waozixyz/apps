@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align the published compiler (ef3f600d) and Kryon (6dd57498) pins so TSX consumers resolve one shared widget and Session type graph.
+
 - Author the shared controller, launcher, connection consent, Home strip and game HUD with typed Kryon components and scoped modal and scroll content. Import screens directly from `apps/tsx/launcher`, `apps/tsx/connection` and `apps/tsx/game_hud`; the native model modules no longer export screen wrappers.
 
 - Resolve the shared controller entry from the selected compiler graph so consumer builds use dependency aliases instead of lock identities.
