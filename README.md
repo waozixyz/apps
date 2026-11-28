@@ -278,8 +278,8 @@ verifies public package imports and launcher search/grouping.
   before the saved snapshot changes. Hosts stop the former root before
   collecting its bytes, retain per-app saves, and keep their reviewed controller.
 
-- Use the published Ziran `fe57aa00`, Kryon `0724d828`, Crypto `b650c144`
-  and Mesh Client `84ce5193` graph. Consumers resolve the same Kryon revision
+- Use the published Ziran `ef3f600d`, Kryon `04a6d240`, Crypto `b650c144`
+  and Mesh Client `57ea3dc3` graph. Consumers resolve the same Kryon revision
   for shared Session, Rectangle and Color values. The controller uses ZX 29;
   hosts must support that format and build their reviewed controller through
   the ordinary Ziran package workflow.
