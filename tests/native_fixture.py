@@ -83,7 +83,7 @@ def main():
     bundle('counter', leaf)
     node_assets = WORK / 'node-stage/assets/node'
     (node_assets / 'locales').mkdir(parents=True, exist_ok=True)
-    (node_assets / 'catalog.json').write_text(json.dumps(dict(id='fixture.node', name='node', contract_version=1, module_api=2, host_api=12, save_schema=1)))
+    (node_assets / 'catalog.json').write_text(json.dumps(dict(id='fixture.node', name='node', contract_version=1, module_api=2, host_api=12, oldest_host_api=9, save_schema=1)))
     (node_assets / 'locales/en.txt').write_text('[node_label]\nNode fixture\n---\n')
     # Tiny generated PCM tone; a sound is only an opaque packed asset here.
     import wave

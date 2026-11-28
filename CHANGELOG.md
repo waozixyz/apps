@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Accept a node game's declared `oldest_host_api` and validate its integer range
+  against the required host interface before starting the verified bundle.
+
 - Share the published GPU image lifecycle with native and WebGL2 hosts.
 
 - Use the published native TSX compiler and GPU-resident Kryon image lifecycle

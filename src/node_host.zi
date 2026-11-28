@@ -274,7 +274,7 @@ NodeAssetsValid :: (node: *NodeContext, id: string, expected_id: string) -> bool
     manifest := HostedAppAsset(node.app, path)
     AppFileFree(path)
     if !manifest.found || manifest.data.count > 1048576 { return false }
-    keys: [15]string = .["id", "name", "title", "kind", "contract_version", "module_api", "host_api", "save_schema",
+    keys: [16]string = .["id", "name", "title", "kind", "contract_version", "module_api", "host_api", "oldest_host_api", "save_schema",
     "harnesses", "entry", "source", "assets", "locales", "locale_prefix", "preview"]
     if Space(manifest.data, ValueEnd(manifest.data, 0, 0)) != manifest.data.count ||
     !AppsObjectValid(manifest.data, 0, keys[:]) { return false }
@@ -287,10 +287,16 @@ NodeAssetsValid :: (node: *NodeContext, id: string, expected_id: string) -> bool
     host_api := ReadNumber(manifest.data, FieldAt(manifest.data, 0, "host_api"))
     save_schema := ReadNumber(manifest.data, FieldAt(manifest.data, 0, "save_schema"))
     if !contract.valid || contract.value != 1.0 || !module_api.valid || module_api.value != 2.0 ||
-    !host_api.valid || host_api.value < 1.0 || host_api.value > cast(float64)node.host_api ||
+    !host_api.valid || host_api.value < 1.0 || host_api.value > 65535.0 || host_api.value > cast(float64)node.host_api ||
     cast(float64)cast(s32)host_api.value != host_api.value ||
     !save_schema.valid || save_schema.value < 1.0 || save_schema.value > 2147483647.0 ||
     cast(float64)cast(s32)save_schema.value != save_schema.value { return false }
+    oldest_at := FieldAt(manifest.data, 0, "oldest_host_api")
+    if oldest_at >= 0 {
+        oldest := ReadNumber(manifest.data, oldest_at)
+        if !oldest.valid || oldest.value < 1.0 || oldest.value > host_api.value ||
+        cast(float64)cast(s32)oldest.value != oldest.value { return false }
+    }
     read: bool
     write: bool
     frame: bool
