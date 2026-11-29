@@ -126,12 +126,12 @@
       "url": "https://git.waozi.xyz/ziranlang/image-codec.git"
     },
     {
-      "commit": "57ea3dc3eb0065898e3e48e33f0105ec595db575",
+      "commit": "6e236ff98e636e88032af3af24259d7810f0d345",
       "dependencies": {"crypto": "waozi_xyz_ziranlang_crypto_b650c1444b99", "oqs": "waozi_xyz_ziranlang_oqs_22d2ddbdc236"},
       "dependency_refs": {"crypto": "b650c1444b99a672d78b5c1a54f7026b345c1dfe", "oqs": "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3"},
-      "id": "waozi_xyz_ziranlang_mesh_client_57ea3dc3eb00",
+      "id": "waozi_xyz_ziranlang_mesh_client_6e236ff98e63",
       "name": "mesh_client",
-      "ref": "57ea3dc3eb0065898e3e48e33f0105ec595db575",
+      "ref": "6e236ff98e636e88032af3af24259d7810f0d345",
       "url": "https://git.waozi.xyz/ziranlang/mesh-client.git"
     },
     {
@@ -154,8 +154,8 @@
     }
   ],
   "root": {
-    "dependencies": {"crypto": "waozi_xyz_ziranlang_crypto_b650c1444b99", "kryon": "waozi_xyz_kryonlabs_kryon_18a629debbe8", "mesh_client": "waozi_xyz_ziranlang_mesh_client_57ea3dc3eb00"},
-    "dependency_refs": {"crypto": "b650c1444b99a672d78b5c1a54f7026b345c1dfe", "kryon": "18a629debbe88e8b114651c10a4c25bf3fb0b0f8", "mesh_client": "57ea3dc3eb0065898e3e48e33f0105ec595db575"},
+    "dependencies": {"crypto": "waozi_xyz_ziranlang_crypto_b650c1444b99", "kryon": "waozi_xyz_kryonlabs_kryon_18a629debbe8", "mesh_client": "waozi_xyz_ziranlang_mesh_client_6e236ff98e63"},
+    "dependency_refs": {"crypto": "b650c1444b99a672d78b5c1a54f7026b345c1dfe", "kryon": "18a629debbe88e8b114651c10a4c25bf3fb0b0f8", "mesh_client": "6e236ff98e636e88032af3af24259d7810f0d345"},
     "name": "Apps"
   },
   "toolchain": {

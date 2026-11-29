@@ -36,4 +36,4 @@ ref = "b650c1444b99a672d78b5c1a54f7026b345c1dfe"
 
 [dependencies.mesh_client]
 git = "https://git.waozi.xyz/ziranlang/mesh-client.git"
-ref = "57ea3dc3eb0065898e3e48e33f0105ec595db575"
+ref = "6e236ff98e636e88032af3af24259d7810f0d345"
