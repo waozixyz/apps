@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Pin Kryon 71a62c5a with Ziran bbaac5e4 so shared controllers and native hosts resolve the final TSX widget graph.
+
 - Accept a node game's declared `oldest_host_api` and validate its integer range
   against the required host interface before starting the verified bundle.
 
