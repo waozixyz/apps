@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Use the published Kryon shader pinning fix for native Go rendering.
+
 - Share the published Ziran stream and Kryon tray fixes for native C and Go applications.
 
 - Use published Mesh Client callbacks through the shared Kryon dependency graph.
