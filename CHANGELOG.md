@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Share the published Ziran stream and Kryon tray fixes for native C and Go applications.
+
 - Use published Mesh Client callbacks through the shared Kryon dependency graph.
 
 - Pin Kryon 71a62c5a with Ziran bbaac5e4 so shared controllers and native hosts resolve the final TSX widget graph.
