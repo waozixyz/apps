@@ -43,7 +43,7 @@ nav_addon_record: string = "legacy private draft";
 
 NavAllows :: (context: *void, node: *AppNode, name: string) -> bool {
     return name == "probe" || name == "AppRecordHost" || name == "SaveAppRecordHost" ||
-        name == "DocumentReadHost" || name == "DocumentWriteHost"
+    name == "DocumentReadHost" || name == "DocumentWriteHost"
 }
 NavCall :: (context: *void, node: *AppNode, module: *u8, function: *u8,
     arguments: *HostValue, count: s32, result: *HostValue) -> s32 {

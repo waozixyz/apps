@@ -268,7 +268,7 @@ AppTreeQueueAddon :: (tree: *AppTree, caller: AppHandle, id: string) -> AppsRepl
     }
     node := AppTreeNode(tree, caller)
     return AppTreeEnqueue(tree, AppPending.{.caller = caller, .owner = node.parent, .addon = true,
-        .digest = entry.sha256, .request = AppsRequest.{.operation = APPS_OPEN, .id = entry.id}})
+            .digest = entry.sha256, .request = AppsRequest.{.operation = APPS_OPEN, .id = entry.id}})
 }
 
 AppTreeEnqueue :: (tree: *AppTree, pending: AppPending) -> AppsReply {
@@ -329,7 +329,7 @@ AppTreeConsentCurrent :: (tree: *AppTree, pending: *AppPending) -> bool {
     TextUntilNul(node.return_target[:]) != TextUntilNul(pending.request.id[:]) { return false }
     entry := AppTreeAddon(tree, pending.owner, TextUntilNul(pending.request.id[:]), false)
     return entry != null && TextUntilNul(entry.sha256[:]) == TextUntilNul(pending.digest[:]) &&
-        TextUntilNul(node.return_digest[:]) == TextUntilNul(pending.digest[:])
+    TextUntilNul(node.return_digest[:]) == TextUntilNul(pending.digest[:])
 }
 
 AppLocatorClear :: (locator: *AppLocator) {

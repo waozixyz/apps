@@ -38,9 +38,9 @@
       "url": "https://github.com/libsndfile/libsamplerate.git"
     },
     {
-      "commit": "3ad27a398f00c7066585aca4c5d2f210991f119b",
+      "commit": "3a9a81ea176ff0a2856cde063334b4a0322be21a",
       "dependencies": {},
-      "id": "src_github_com_open_quantum_safe_liboqs_3ad27a398f00",
+      "id": "src_github_com_open_quantum_safe_liboqs_3a9a81ea176f",
       "name": "liboqs",
       "ref": "main",
       "source": true,
@@ -126,17 +126,17 @@
       "url": "https://git.waozi.xyz/ziranlang/image-codec.git"
     },
     {
-      "commit": "90bc9108e4f73d39c4af25f3e8ec681d06a56163",
+      "commit": "2168c1265527f35ccd388d816d217eecf5d4d74a",
       "dependencies": {"crypto": "waozi_xyz_ziranlang_crypto_b650c1444b99", "oqs": "waozi_xyz_ziranlang_oqs_22d2ddbdc236"},
       "dependency_refs": {"crypto": "b650c1444b99a672d78b5c1a54f7026b345c1dfe", "oqs": "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3"},
-      "id": "waozi_xyz_ziranlang_mesh_client_90bc9108e4f7",
+      "id": "waozi_xyz_ziranlang_mesh_client_2168c1265527",
       "name": "mesh_client",
-      "ref": "90bc9108e4f73d39c4af25f3e8ec681d06a56163",
+      "ref": "2168c1265527f35ccd388d816d217eecf5d4d74a",
       "url": "https://git.waozi.xyz/ziranlang/mesh-client.git"
     },
     {
       "commit": "22d2ddbdc236796953c905a05a2cebf5ab1b4ff3",
-      "dependencies": {"liboqs": "src_github_com_open_quantum_safe_liboqs_3ad27a398f00"},
+      "dependencies": {"liboqs": "src_github_com_open_quantum_safe_liboqs_3a9a81ea176f"},
       "dependency_refs": {"liboqs": "main"},
       "id": "waozi_xyz_ziranlang_oqs_22d2ddbdc236",
       "name": "Oqs",
@@ -154,8 +154,8 @@
     }
   ],
   "root": {
-    "dependencies": {"crypto": "waozi_xyz_ziranlang_crypto_b650c1444b99", "kryon": "waozi_xyz_kryonlabs_kryon_81ade4bb49db", "mesh_client": "waozi_xyz_ziranlang_mesh_client_90bc9108e4f7"},
-    "dependency_refs": {"crypto": "b650c1444b99a672d78b5c1a54f7026b345c1dfe", "kryon": "81ade4bb49db8cc2b02a48b437b7db1db09b895e", "mesh_client": "90bc9108e4f73d39c4af25f3e8ec681d06a56163"},
+    "dependencies": {"crypto": "waozi_xyz_ziranlang_crypto_b650c1444b99", "kryon": "waozi_xyz_kryonlabs_kryon_81ade4bb49db", "mesh_client": "waozi_xyz_ziranlang_mesh_client_2168c1265527"},
+    "dependency_refs": {"crypto": "b650c1444b99a672d78b5c1a54f7026b345c1dfe", "kryon": "81ade4bb49db8cc2b02a48b437b7db1db09b895e", "mesh_client": "2168c1265527f35ccd388d816d217eecf5d4d74a"},
     "name": "Apps"
   },
   "toolchain": {

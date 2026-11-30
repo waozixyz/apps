@@ -36,7 +36,7 @@ RunBundle :: (bytes: string, expected: s64) -> bool {
     defer { HostedAppClose(*app) }
     answer: s64
     return HostedAppOpen(*app, bytes) && HostedAppStart(*app, AllowNothing, CallNothing, null) &&
-        HostedAppRun(*app, *answer) && answer == expected
+    HostedAppRun(*app, *answer) && answer == expected
 }
 
 // Actually instantiate and run the cached root and a packed child. A digest or
@@ -52,7 +52,7 @@ LaunchCached :: (remote: *AppRemoteCatalog, expected_hash: string, children: s64
     asset := HostedAppAsset(*app, APPS_CATALOG_ASSET)
     child := HostedAppAsset(*app, "assets/leaf.zx")
     return asset.found && AppCatalogRead(asset.data, "inbe.arcade", *catalog) &&
-        catalog.count == children && child.found && RunBundle(child.data, 91)
+    catalog.count == children && child.found && RunBundle(child.data, 91)
 }
 
 Wait :: (remote: *AppRemoteCatalog) -> bool {
@@ -88,7 +88,7 @@ Consent :: (files: *AppFiles, origin: string) -> bool {
     if !AppFileWrite(files, "node-connection", "on\nhttps://other.inbe.app\n") ||
     AppConnectionRead(files, other) != APP_CONNECTION_UNDECIDED { return false }
     return AppFileWrite(files, "node-connection", "bad") &&
-        AppConnectionRead(files, origin) == APP_CONNECTION_UNDECIDED
+    AppConnectionRead(files, origin) == APP_CONNECTION_UNDECIDED
 }
 
 #program_export

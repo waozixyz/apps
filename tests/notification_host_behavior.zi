@@ -158,6 +158,6 @@ NotificationCheck :: () -> s32 {
     AppHostStop(*spoofed); AppHostCollect(*spoofed)
     unused SessionClose(ui_session)
     if Provider.failures != 0 || Provider.daily != 4 || Provider.dated != 4 || Provider.queued != 4 ||
-        Provider.cancelled != 8 || Provider.opened != 4 { return 101 }
+    Provider.cancelled != 8 || Provider.opened != 4 { return 101 }
     return 0
 }
