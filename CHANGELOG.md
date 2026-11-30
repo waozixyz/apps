@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Share Ziran 52aa4063 and Kryon 7f9c3c48 with TSX application consumers
+  and native hosts through the ordinary locked package graph.
+
 - Use Kryon's published Android frame readiness, portable audio and asset fixes.
 
 - Pin Ziran f065682d and Kryon 55a24a22 so shared controllers and native hosts resolve the final TSX widget graph.
