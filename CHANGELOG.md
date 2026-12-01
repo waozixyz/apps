@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Pin Ziran 0.10.2, Kryon and the shared Mesh dependencies.
+- Initialize native UI records and write imported state through checked references.
+
 - Pin Apps to Kryon b0636e491 with the deterministic AVIF pin.
 
 - Share Ziran 52aa4063 and Kryon 5a08a314 with TSX application consumers

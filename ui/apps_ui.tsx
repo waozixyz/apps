@@ -184,12 +184,12 @@ export function AppsMenuView(session: Session, scale: float32, language: string)
         />
     );
     if (menu.activated_id === NativeRules.APPS_UPDATE) {
-        State.dialog_id = card.id;
-        State.dialog = 1n;
-        State.dialog_target = card.available;
+        nativeSet(nativeRef(State.dialog_id), card.id);
+        nativeSet(nativeRef(State.dialog), 1n);
+        nativeSet(nativeRef(State.dialog_target), card.available);
     } else if (menu.activated_id === NativeRules.APPS_ROLLBACK) {
-        State.dialog_id = card.id;
-        State.dialog = 2n;
+        nativeSet(nativeRef(State.dialog_id), card.id);
+        nativeSet(nativeRef(State.dialog), 2n);
     } else if (menu.activated_id === NativeRules.APPS_PROPERTIES) {
         AppsPropertiesOpen(card);
     } else if (menu.activated_id === NativeRules.APPS_OPEN && State.cover_grid) {
@@ -235,13 +235,13 @@ export function AppsPropertiesView(
     }
     const frame = ResolvedModal({
         session: session,
-        props: {
+        props: nativeInit<NativeModal.Props>({
             key: u64(12n),
             title: AppsLabel(language, "properties"),
             width: s32(440.0 * scale),
             height: s32(content_height + 74.0 * scale),
             scale: scale
-        },
+        }),
         children: (frame: NativeModal.ModalFrameResult): void => {
             let area = frame.layout.content;
             let x = area.x;
@@ -267,7 +267,7 @@ export function AppsPropertiesView(
             for (let byte = s64(0n); byte < snapshot.count; byte += s64(1)) {
                 nativeSet(snapshot, byte, nativeAt(State.properties_title, byte));
             }
-            let field: NativeTextField.Props = {
+            let field: NativeTextField.Props = nativeInit<NativeTextField.Props>({
                 key: u64(14n),
                 bounds: { x: x, y: y, width: width, height: control },
                 value: TextUntilNul(nativeSlice(snapshot)),
@@ -279,7 +279,7 @@ export function AppsPropertiesView(
                 focused: State.properties_focused,
                 scale: scale,
                 max_bytes: s32(State.properties_title.count) - 1n
-            };
+            });
             if (State.properties_focused) {
                 field.input = AppFieldInput();
             }
@@ -292,10 +292,10 @@ export function AppsPropertiesView(
                     edited.edit.replacement
                 );
             }
-            State.properties_cursor = edited.cursor;
-            State.properties_anchor = edited.anchor;
-            State.properties_scroll_x = edited.scroll_x;
-            State.properties_focused = edited.focused && !edited.escaped;
+            nativeSet(nativeRef(State.properties_cursor), edited.cursor);
+            nativeSet(nativeRef(State.properties_anchor), edited.anchor);
+            nativeSet(nativeRef(State.properties_scroll_x), edited.scroll_x);
+            nativeSet(nativeRef(State.properties_focused), edited.focused && !edited.escaped);
             AppKeyboard(State.properties_focused);
             y = y + (control + gap);
             if (count > 0n) {
@@ -321,15 +321,15 @@ export function AppsPropertiesView(
                 }
                 const grid = Scroll({
                     session: session,
-                    props: {
+                    props: nativeInit<NativeScroll.Props>({
                         key: u64(16n),
                         bounds: { x: x, y: y, width: width, height: visible },
                         scale: scale,
                         content_height: s32(float32(rows) * cell_height + 8.0 * scale),
                         scroll_offset: State.icon_scroll
-                    },
+                    }),
                     children: (grid: NativeScroll.ScrollResult): void => {
-                        State.icon_scroll = grid.scroll_offset;
+                        nativeSet(nativeRef(State.icon_scroll), grid.scroll_offset);
 
                         for (let index = s32(0n); index < count; index += s32(1)) {
                             let choice = AppsIconAt(index);
@@ -342,17 +342,17 @@ export function AppsPropertiesView(
                                 default_label = TextUntilNul(nativeSlice(card.title));
                             }
                             const label = choice_label.count > 0n ? choice_label : default_label;
-                            let icon: NativeButton.Props = {
+                            let icon = nativeInit<NativeButton.Props>({
                                 key: u64(100n + index),
                                 label: label,
                                 icon_only: true,
                                 circle: true,
                                 icon_shape: TextUntilNul(nativeSlice(choice.shape)),
                                 selected: chosen,
-                                image: {
+                                image: nativeInit<NativeImage.Props>({
                                     asset_path: TextUntilNul(nativeSlice(choice.image)),
                                     alt_text: label
-                                },
+                                }),
                                 bounds: {
                                     x:
                                         grid.content.x +
@@ -371,15 +371,15 @@ export function AppsPropertiesView(
                                 emphasis: chosen
                                     ? ButtonEmphasis.ButtonEmphasisFilled
                                     : ButtonEmphasis.ButtonEmphasisSoft
-                            };
+                            });
                             if ((<Button session={session} props={icon} />)) {
-                                State.properties_icon = choice.id;
+                                nativeSet(nativeRef(State.properties_icon), choice.id);
                             }
                         }
                     }
                 });
                 if (!grid.opened) {
-                    State.icon_scroll = grid.scroll_offset;
+                    nativeSet(nativeRef(State.icon_scroll), grid.scroll_offset);
                 }
             }
             let button_width = (width - gap) * 0.5;
@@ -440,7 +440,7 @@ export function AppsDownloadView(
     font: s32
 ): void {
     let opening = State.download_fresh;
-    State.download_fresh = false;
+    nativeSet(nativeRef(State.download_fresh), false);
     if (
         !State.download_started &&
         ((card.on_device && card.installed) || !AppsSupported(card, NativeRules.APPS_INSTALL))
@@ -452,7 +452,7 @@ export function AppsDownloadView(
         if (!card.installed) {
             if (!State.download_installing) {
                 AppsAct("install", card.id);
-                State.download_installing = true;
+                nativeSet(nativeRef(State.download_installing), true);
             } else if (TextUntilNul(nativeSlice(State.status)) === "rejected") {
                 AppsPropertiesClose();
             }
@@ -471,7 +471,7 @@ export function AppsDownloadView(
     let control = 44.0 * scale;
     let icon_size = 48.0 * scale;
     let bar = 10.0 * scale;
-    State.download_frames = State.download_frames + 1n;
+    nativeSet(nativeRef(State.download_frames), State.download_frames + 1n);
     let asking = !State.download_started && !card.downloading && !card.download_failed;
     let size_text = NewSizeText();
     let has_size = AppsSize(card.bytes, nativeSlice(size_text));
@@ -495,7 +495,7 @@ export function AppsDownloadView(
     if (card.downloading || (State.download_started && !card.on_device && !card.download_failed)) {
         content_height = content_height + (bar + gap);
     }
-    let area: Rectangle = {};
+    let area: Rectangle = nativeInit<Rectangle>({});
     if (State.cover_grid) {
         let viewport = AppBounds();
         let art =
@@ -592,14 +592,14 @@ export function AppsDownloadView(
     } else {
         const frame = ResolvedModal({
             session: session,
-            props: {
+            props: nativeInit<NativeModal.Props>({
                 key: u64(19n),
                 title: TextUntilNul(nativeSlice(card.title)),
                 width: s32(440.0 * scale),
                 height: s32(content_height + 74.0 * scale),
                 scale: scale,
                 dismiss_disabled: opening
-            },
+            }),
             children: (frame: NativeModal.ModalFrameResult): void => {
                 AppsDownloadContents(
                     session,
@@ -878,9 +878,9 @@ function AppsDownloadContents(
             AppsPropertiesClose();
         } else if (go) {
             AppsAct("install", card.id);
-            State.download_started = true;
-            State.download_installing = false;
-            State.download_frames = 0n;
+            nativeSet(nativeRef(State.download_started), true);
+            nativeSet(nativeRef(State.download_installing), false);
+            nativeSet(nativeRef(State.download_frames), 0n);
         }
         return;
     }
@@ -935,7 +935,7 @@ export function AppsDialogView(
         (State.dialog === 1n && !AppsSupported(card, NativeRules.APPS_UPDATE)) ||
         (State.dialog >= 2n && !AppsSupported(card, NativeRules.APPS_ROLLBACK))
     ) {
-        State.dialog = 0n;
+        nativeSet(nativeRef(State.dialog), 0n);
         return;
     }
     let message: Vec<u8> = NewByteBuffer();
@@ -952,10 +952,10 @@ export function AppsDialogView(
     if (State.dialog === 2n) {
         BuilderPrint(nativeRef(message), "\n%", AppsLabel(language, "choose_version"));
         for (let index = s32(0n); index < card.history_count; index += s32(1)) {
-            nativeSet(actions, count, {
+            nativeSet(actions, count, nativeInit<NativeModal.ActionModalAction>({
                 label: TextUntilNul(nativeSlice(nativeAt(card.history, index).version)),
                 emphasis: ButtonEmphasis.ButtonEmphasisSoft
-            });
+            }));
             count = count + 1n;
         }
     } else {
@@ -982,41 +982,41 @@ export function AppsDialogView(
                 }
             }
         }
-        nativeSet(actions, count, {
+        nativeSet(actions, count, nativeInit<NativeModal.ActionModalAction>({
             label: AppsLabel(language, State.dialog === 1n ? "update" : "rollback"),
             tone: ButtonTone.ButtonToneAccent,
             emphasis: ButtonEmphasis.ButtonEmphasisFilled,
             disabled: !valid
-        });
+        }));
         count = count + 1n;
     }
-    nativeSet(actions, count, {
+    nativeSet(actions, count, nativeInit<NativeModal.ActionModalAction>({
         label: AppsLabel(language, "cancel"),
         emphasis: ButtonEmphasis.ButtonEmphasisGhost
-    });
+    }));
     count = count + 1n;
     CopyCString(TextView(VecSlice(message, 0n, message.count)), nativeSlice(State.dialog_message));
     VecFree(message);
     let result = ActionModal({
         session: session,
-        props: {
+        props: nativeInit<NativeModal.ActionModalProps>({
             key: u64(8n + State.dialog),
             title: AppsLabel(language, State.dialog === 1n ? "update" : "rollback"),
             message: TextUntilNul(nativeSlice(State.dialog_message)),
             scale: scale,
             max_width: 440n
-        },
+        }),
         actions: nativeSlice(actions, 0n, count)
     });
     if (result.action < 0n || result.action === count) {
-        State.dialog = 0n;
+        nativeSet(nativeRef(State.dialog), 0n);
     } else if (result.action > 0n) {
         if (State.dialog === 2n) {
-            State.dialog_target = nativeAt(card.history, result.action - 1n);
-            State.dialog = 3n;
+            nativeSet(nativeRef(State.dialog_target), nativeAt(card.history, result.action - 1n));
+            nativeSet(nativeRef(State.dialog), 3n);
         } else if (valid) {
             AppsAct(State.dialog === 1n ? "update" : "rollback", card.id, State.dialog_target);
-            State.dialog = 0n;
+            nativeSet(nativeRef(State.dialog), 0n);
         }
     }
 }
@@ -1034,7 +1034,7 @@ export function AppsTitleView(
     }
     let items = NewItems1NativeCarouselCarouselItem();
     let action = TextUntilNul(nativeSlice(card.cover.action));
-    nativeSet(items, 0n, {
+    nativeSet(items, 0n, nativeInit<NativeCarousel.CarouselItem>({
         label: TextUntilNul(nativeSlice(card.title)),
         portrait:
             nativeAt(card.cover.portrait, 0n) !== 0n
@@ -1055,8 +1055,8 @@ export function AppsTitleView(
                       (!card.on_device || !card.installed) &&
                       AppsSupported(card, NativeRules.APPS_INSTALL)
                   ))
-    });
-    State.cover_time = State.cover_time + 1.0 / 60.0;
+    }));
+    nativeSet(nativeRef(State.cover_time), State.cover_time + 1.0 / 60.0);
     let entered = (
         <Carousel
             session={session}
@@ -1077,7 +1077,7 @@ export function AppsTitleView(
             state={nativeRef(State.title_state)}
         />
     );
-    State.title_fresh = false;
+    nativeSet(nativeRef(State.title_fresh), false);
     if (entered >= 0n) {
         if ((!card.on_device || !card.installed) && AppsSupported(card, NativeRules.APPS_INSTALL)) {
             AppsDownloadOpen(card);
@@ -1185,7 +1185,8 @@ export function AppsSceneryView(
                 { r: 232n, g: 246n, b: 255n, a: 120n }
             );
         }
-        let cloud_y = bounds.y + bounds.height * (index % 2n === 0n ? 0.17 : 0.31);
+        const cloud_height: float32 = index % 2n === 0n ? 0.17 : 0.31;
+        let cloud_y = bounds.y + bounds.height * cloud_height;
         let cloud: Color = { r: 50n, g: 88n, b: 106n, a: 255n };
         <Box
             session={session}
@@ -1346,7 +1347,7 @@ export function AppsConsoleView(
     if (key === 263n || key === 265n) {
         delta = -1n;
     }
-    State.cover_time = State.cover_time + 1.0 / 60.0;
+    nativeSet(nativeRef(State.cover_time), State.cover_time + 1.0 / 60.0);
     if (State.dialog === 0n && nativeAt(State.menu_id, 0n) === 0n) {
         let wheel = NativeCarousel.CarouselWheel(session, bounds);
         if (wheel !== 0.0 && State.cover_time - State.cover_state.wheel_time > 0.18) {
@@ -1360,7 +1361,8 @@ export function AppsConsoleView(
     let gap = 18.0 * scale;
     let center = bounds.x + bounds.width * 0.5;
     let ratio: float32 = wide ? 16.0 / 9.0 : 2.0 / 3.0;
-    let width = bounds.width * (wide ? 0.58 : 0.7);
+    const width_ratio: float32 = wide ? 0.58 : 0.7;
+    let width = bounds.width * width_ratio;
     let available = bounds.height - 220.0 * scale;
     if (width / ratio > available) {
         width = available * ratio;
@@ -1373,7 +1375,7 @@ export function AppsConsoleView(
     let height = width / ratio;
     let frames = NewFrames();
     let markers = NewMarkers();
-    let focused_action: Rectangle = {};
+    let focused_action: Rectangle = nativeInit<Rectangle>({});
     let focused_action_enabled: boolean = false;
     let activated: s32 = -1n;
     if (key === 257n || key === 32n) {
@@ -1575,9 +1577,9 @@ export function AppsConsoleView(
                     AppsConsoleDownload(card);
                 }
             } else if (<Button session={session} props={action} /> || key === 77n) {
-                State.menu_id = card.id;
-                State.menu_x = action.bounds.x;
-                State.menu_y = action.bounds.y;
+                nativeSet(nativeRef(State.menu_id), card.id);
+                nativeSet(nativeRef(State.menu_x), action.bounds.x);
+                nativeSet(nativeRef(State.menu_y), action.bounds.y);
                 if (
                     card.update_available &&
                     !card.update_seen &&
@@ -1595,7 +1597,8 @@ export function AppsConsoleView(
         }
     }
     {
-        let mini_height = (wide ? 58.0 : 76.0) * scale;
+        const unscaled_mini_height: float32 = wide ? 58.0 : 76.0;
+        let mini_height = unscaled_mini_height * scale;
         let mini_width = mini_height * ratio;
         let mini_gap = 14.0 * scale;
         let mini_row = float32(count) * (mini_width + mini_gap) - mini_gap;
@@ -1664,7 +1667,7 @@ export function AppsConsoleView(
     if (State.dialog === 0n && nativeAt(State.menu_id, 0n) === 0n) {
         let gesture = SwipeArea({
             session: session,
-            props: {
+            props: nativeInit<NativeJoystick.SwipeAreaProps>({
                 key: u64(50020n),
                 bounds: {
                     x: bounds.x,
@@ -1675,7 +1678,7 @@ export function AppsConsoleView(
                 label: "",
                 now: State.cover_time,
                 min_distance: 40.0 * scale
-            }
+            })
         });
         if (gesture.swiped === 0n) {
             NativeCarousel.CarouselSelect(
@@ -1707,9 +1710,9 @@ export function AppsConsoleView(
                     if (!card.on_device || !card.installed) {
                         AppsConsoleDownload(card);
                     } else {
-                        State.menu_id = card.id;
-                        State.menu_x = focused_action.x;
-                        State.menu_y = focused_action.y;
+                        nativeSet(nativeRef(State.menu_id), card.id);
+                        nativeSet(nativeRef(State.menu_x), focused_action.x);
+                        nativeSet(nativeRef(State.menu_y), focused_action.y);
                         if (
                             card.update_available &&
                             !card.update_seen &&
@@ -1745,7 +1748,7 @@ export function AppsConsoleView(
 }
 
 export function AppsFrameView(): boolean {
-    State.action_taken = false;
+    nativeSet(nativeRef(State.action_taken), false);
     let session = AppSession();
     let bounds = AppBounds();
     let font = AppFont();
@@ -1801,7 +1804,7 @@ export function AppsFrameView(): boolean {
         for (let index = s32(0n); index < s32(State.cards.count); index += s32(1)) {
             let card = AppsCardAt(index);
             let action = TextUntilNul(nativeSlice(card.cover.action));
-            nativeSet(cover_items, index, {
+            nativeSet(cover_items, index, nativeInit<NativeCarousel.CarouselItem>({
                 label: TextUntilNul(nativeSlice(card.title)),
                 portrait:
                     nativeAt(card.cover.portrait, 0n) !== 0n
@@ -1824,9 +1827,9 @@ export function AppsFrameView(): boolean {
                               (!card.on_device || !card.installed) &&
                               AppsSupported(card, NativeRules.APPS_INSTALL)
                           ))
-            });
+            }));
         }
-        State.cover_time = State.cover_time + 1.0 / 60.0;
+        nativeSet(nativeRef(State.cover_time), State.cover_time + 1.0 / 60.0);
         let entered = (
             <Carousel
                 session={session}
@@ -1903,7 +1906,8 @@ export function AppsFrameView(): boolean {
         AppsDialogView(session, scale, language, font);
         return true;
     }
-    let gap = (State.cover_grid ? 20.0 : 12.0) * scale;
+    const unscaled_gap: float32 = State.cover_grid ? 20.0 : 12.0;
+    let gap = unscaled_gap * scale;
     let area = bounds;
     if (!State.icon_mode) {
         if (
@@ -1926,7 +1930,9 @@ export function AppsFrameView(): boolean {
         ) {
             AppsAct("back", State.empty_target);
         }
-        let title_x = bounds.x + gap + (State.can_back ? 96.0 * scale : 0.0);
+        const back_width: float32 = State.can_back ? 96.0 * scale : 0.0;
+        let title_x = bounds.x + gap + back_width;
+        const title_size_increase: s32 = State.cover_grid ? 16n : 4n;
         <Text
             session={session}
             props={{
@@ -1938,11 +1944,12 @@ export function AppsFrameView(): boolean {
                     height: 44.0 * scale
                 },
                 text: TextUntilNul(nativeSlice(State.title)),
-                size: font + (State.cover_grid ? 16n : 4n),
+                size: font + title_size_increase,
                 wrap: NativeText.Wrap.TextWrapEllipsis
             }}
         />;
-        let top = bounds.y + (State.cover_grid ? 92.0 : 68.0) * scale;
+        const top_padding: float32 = State.cover_grid ? 92.0 : 68.0;
+        let top = bounds.y + top_padding * scale;
         area = {
             x: bounds.x + gap,
             y: top,
@@ -1991,7 +1998,8 @@ export function AppsFrameView(): boolean {
         if (narrow) {
             gap = 12.0 * scale;
         }
-        columns = s32((area.width + gap) / ((narrow ? 104.0 : 200.0) * scale + gap));
+        const minimum_card_width: float32 = narrow ? 104.0 : 200.0;
+        columns = s32((area.width + gap) / (minimum_card_width * scale + gap));
         if (columns < 1n) {
             columns = 1n;
         }
@@ -2005,9 +2013,9 @@ export function AppsFrameView(): boolean {
     let card_width = (area.width - gap * float32(columns - 1n)) / float32(columns);
     let picture_height = 168.0 * scale;
     if (State.cover_grid) {
-        picture_height =
-            card_width *
-            (bounds.height < 480.0 * scale && bounds.width > bounds.height ? 2.0 / 3.0 : 1.5);
+        const picture_height_ratio: float32 =
+            bounds.height < 480.0 * scale && bounds.width > bounds.height ? 2.0 / 3.0 : 1.5;
+        picture_height = card_width * picture_height_ratio;
         if (bounds.width > bounds.height && picture_height > area.height - 36.0 * scale) {
             picture_height = area.height - 36.0 * scale;
             if (picture_height < 120.0 * scale) {
@@ -2034,13 +2042,13 @@ export function AppsFrameView(): boolean {
     } else {
         const scroll = Scroll({
             session: session,
-            props: {
+            props: nativeInit<NativeScroll.Props>({
                 key: u64(5),
                 bounds: area,
                 scale: scale,
                 content_height: rows * s32(card_height + gap),
                 scroll_offset: State.scroll_offset
-            },
+            }),
             children: (scroll: NativeScroll.ScrollResult): void => {
                 AppsCardGrid(
                     session,
@@ -2057,7 +2065,7 @@ export function AppsFrameView(): boolean {
                 );
             }
         });
-        State.scroll_offset = scroll.scroll_offset;
+        nativeSet(nativeRef(State.scroll_offset), scroll.scroll_offset);
         if (!scroll.opened) {
             return true;
         }
@@ -2105,7 +2113,7 @@ function AppsCardGrid(
         let x = area.x + float32(position % columns) * (card_width + gap);
         let y = area.y + float32(position / columns) * (card_height + gap) + section_y;
         let key = NativeRules.AppCardKey(TextUntilNul(nativeSlice(card.id)));
-        let tile: NativeButton.Props = {
+        let tile: NativeButton.Props = nativeInit<NativeButton.Props>({
             key: key,
             label: TextUntilNul(nativeSlice(card.title)),
             class_name: State.tile_class,
@@ -2114,7 +2122,7 @@ function AppsCardGrid(
             selected: card.selected,
             fit_content: true,
             emphasis: ButtonEmphasis.ButtonEmphasisSoft
-        };
+        });
         if (card.selected) {
             tile.tone = ButtonTone.ButtonToneAccent;
             tile.emphasis = ButtonEmphasis.ButtonEmphasisFilled;
@@ -2129,10 +2137,10 @@ function AppsCardGrid(
         }
         if (State.icon_mode) {
             tile.icon_shape = TextUntilNul(nativeSlice(card.icon_shape));
-            tile.image = {
+            tile.image = nativeInit<NativeImage.Props>({
                 asset_path: TextUntilNul(nativeSlice(card.icon)),
                 alt_text: TextUntilNul(nativeSlice(card.title))
-            };
+            });
             tile.icon_placement = State.list_mode
                 ? IconPlacement.IconPlacementLeading
                 : IconPlacement.IconPlacementAbove;
@@ -2275,6 +2283,7 @@ function AppsCardGrid(
             }
         }
         if (State.icon_mode && card.reorderable) {
+            const reorder_offset: float32 = State.list_mode ? 10.0 * scale : 0.0;
             <Button
                 session={session}
                 props={{
@@ -2287,7 +2296,7 @@ function AppsCardGrid(
                     emphasis: ButtonEmphasis.ButtonEmphasisGhost,
                     bounds: {
                         x: x,
-                        y: y + (State.list_mode ? 10.0 * scale : 0.0),
+                        y: y + reorder_offset,
                         width: 44.0 * scale,
                         height: 44.0 * scale
                     }
@@ -2325,13 +2334,14 @@ function AppsCardGrid(
                 />;
             }
         }
+        const action_offset: float32 = State.list_mode ? 14.0 * scale : 4.0 * scale;
         let action = AppsActionProps(
             key + u64(5n),
             card,
             State.action_class,
             {
                 x: x + card_width - 40.0 * scale,
-                y: y + (State.list_mode ? 14.0 * scale : 4.0 * scale),
+                y: y + action_offset,
                 width: 36.0 * scale,
                 height: 36.0 * scale
             },
@@ -2346,9 +2356,9 @@ function AppsCardGrid(
                 AppsDownloadOpen(card);
             }
         } else if ((<Button session={session} props={action} />)) {
-            State.menu_id = card.id;
-            State.menu_x = action.bounds.x;
-            State.menu_y = action.bounds.y + action.bounds.height;
+            nativeSet(nativeRef(State.menu_id), card.id);
+            nativeSet(nativeRef(State.menu_x), action.bounds.x);
+            nativeSet(nativeRef(State.menu_y), action.bounds.y + action.bounds.height);
             if (
                 card.update_available &&
                 !card.update_seen &&

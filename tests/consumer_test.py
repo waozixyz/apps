@@ -8,6 +8,7 @@ from pathlib import Path
 import os
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 import tomllib
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,8 +17,8 @@ WORK = ROOT / 'build/consumer-test'
 ZIRAN = 'ziran'
 
 
-def run(*args):
-    subprocess.run(args, cwd=ROOT, check=True)
+def run(*args, env=None):
+    subprocess.run(args, cwd=ROOT, env=env, check=True)
 
 
 def main():
@@ -49,11 +50,24 @@ def main():
     mapping.write_text('\n'.join(lines) + '\n')
     output = WORK / 'c'
     toolchain = Path(subprocess.check_output([ZIRAN, 'pkg', 'path', 'ziran'], cwd=ROOT, text=True).strip())
-    os.environ['ZIRAN_PACKAGE_MAP'] = str(mapping)
-    run(str(toolchain / 'build/bin/zi2c'), '--prune-stale', '--no-main', '--entry', 'main:Check', '--module-path', str(toolchain / 'std'),
-        '--root', str(CONSUMER), '-o', str(output), str(CONSUMER / 'main.zi'),
-        str(CONSUMER / 'screen.tsx'),
-        str(ROOT / 'tests/game_hud_host.zi'))
+    bins = toolchain / 'build/bin'
+    std = toolchain / 'std'
+    screen = CONSUMER / 'screen.tsx'
+    native = (CONSUMER / 'main.zi', ROOT / 'tests/game_hud_host.zi')
+    paths = ('--root', CONSUMER, '--module-path', std)
+    env = dict(os.environ, ZIRAN_PACKAGE_MAP=str(mapping))
+    discovered = subprocess.check_output(
+        [bins / 'zi-api', '--typescript-inputs', '--target', 'c', *paths, *native],
+        cwd=ROOT, env=env, text=True).splitlines()
+    with TemporaryDirectory(dir=WORK) as stage:
+        api = Path(stage) / 'api'
+        checked = Path(stage) / 'source'
+        run(bins / 'zi-api', '--typescript', '--out', api, '--root', std, std / 'option.zi', env=env)
+        run(bins / 'ts2zi', '--out', checked, '--check-tool', bins / 'zi2zir',
+            '--native-globals', api / 'native.d.ts', '--api-tool', bins / 'zi-api',
+            '--native-target', 'c', *paths, '--module-path', CONSUMER, screen, *discovered, env=env)
+        run(bins / 'zi2c', '--prune-stale', '--no-main', '--entry', 'main:Check', *paths,
+            '-o', output, *native, screen, env=dict(env, ZIRAN_CONVERTED_SOURCES=str(checked / 'sources.map')))
     (output / 'entry.c').write_text('#include "main.h"\nint main(void) { return Check(); }\n')
     includes = [arg for path in [output, *sorted(output.rglob('*'))] if path.is_dir() for arg in ('-iquote', str(path))]
     run(os.environ.get('CC', 'cc'), '-std=c11', '-O2', '-ffunction-sections', '-fdata-sections',

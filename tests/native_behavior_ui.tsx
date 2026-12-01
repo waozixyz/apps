@@ -13,11 +13,11 @@ export function NativeDrawView(session: Session, icon_mode: boolean, quiet: bool
     const ran_ref = nativeRef(ran);
     const group = Scroll({
         session: session,
-        props: {
+        props: nativeInit<NativeScroll.Props>({
             key: u64(99),
             bounds: { x: 0.0, y: 0.0, width: 480.0, height: 88.0 },
             content_height: 200n
-        },
+        }),
         children: (group: NativeScroll.ScrollResult): void => {
             State.native_controller.app.bounds = {
                 x: group.content.x,
@@ -25,7 +25,7 @@ export function NativeDrawView(session: Session, icon_mode: boolean, quiet: bool
                 width: group.content.width,
                 height: 88.0
             };
-            nativeDeref(ran_ref) = NativeDrawContents(quiet);
+            nativeSet(ran_ref, NativeDrawContents(quiet));
         }
     });
     return group.opened && ran;

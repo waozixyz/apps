@@ -30,9 +30,9 @@ export function AppLauncherScreen(
     session: Session,
     state: NativeRef<AppLauncherState>,
     props: AppLauncherProps,
-    items: AppLauncherItem[]
+    items: NativeSlice<AppLauncherItem>
 ): AppLauncherResult {
-    let result: AppLauncherResult = {};
+    let result = nativeInit<AppLauncherResult>({});
     let scale = props.scale > 0.0 ? props.scale : 1.0;
     let bounds = props.bounds;
     let field_height = 48.0 * scale;
@@ -171,13 +171,13 @@ export function AppLauncherScreen(
     const props_ref = nativeRef(props);
     const scrolled = Scroll({
         session: session,
-        props: {
+        props: nativeInit<NativeScroll.Props>({
             key: u64(30005n),
             bounds: result.scroll_bounds,
             scale: scale,
             scroll_offset: state.scroll,
             content_height: favorites_height + library_height
-        },
+        }),
         children: (scrolled: NativeScroll.ScrollResult): void => {
             nativeDeref(state).scroll = scrolled.scroll_offset;
             let area = scrolled.content;
@@ -222,7 +222,7 @@ export function AppLauncherScreen(
                     }}
                 />;
             }
-            let input: NativeTextField.Input = state.focused ? {} : nativeDeref(props_ref).input;
+            let input: NativeTextField.Input = state.focused ? nativeInit<NativeTextField.Input>({}) : nativeDeref(props_ref).input;
             if (AppLauncherHasCards(props) && state.count > 0n) {
                 nativeDeref(result_ref).ran = nativeDeref(props_ref).cards(
                     nativeDeref(props_ref).context,
