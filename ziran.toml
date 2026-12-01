@@ -28,7 +28,7 @@ node_codec = "src/node_codec.zi"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "dfdcaa7fb0583f26b0503aed9f54277dfced7172"
+ref = "b0636e49198b23c693e8d7ed3ed3a8c4c14d49a9"
 
 [dependencies.crypto]
 git = "https://git.waozi.xyz/ziranlang/crypto.git"
