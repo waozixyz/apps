@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Pin Ziran a8a04f96 and Kryon 34e7b715.
+
 - Pin Ziran 0.10.2, Kryon and the shared Mesh dependencies.
 - Initialize native UI records and write imported state through checked references.
 

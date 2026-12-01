@@ -4,7 +4,7 @@ module_roots = ["src", "ui", "fixtures"]
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "433c086c7d70b6199e8506eb055bd11ed703015e"
+ref = "a8a04f96106702245439e7088be59e61fac9d5b6"
 
 [exports]
 game_hud = "src/game_hud.zi"
@@ -28,7 +28,7 @@ node_codec = "src/node_codec.zi"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "e29b5dcbc1e28a215e6168189546242413228300"
+ref = "34e7b71543036fceeafd02b7d0c22f9685c67dfb"
 
 [dependencies.crypto]
 git = "https://git.waozi.xyz/ziranlang/crypto.git"
