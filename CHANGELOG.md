@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Share Kryon’s checked TypeScript project-host support with app consumers.
+
 - Align the checked toolchain with Kryon’s clipboard lifetime fix.
 
 - Pin Ziran 19eb85df and express launcher callback, indexed card and download-pointer contracts in typed UI callers.
