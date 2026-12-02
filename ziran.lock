@@ -159,8 +159,8 @@
     "name": "Apps"
   },
   "toolchain": {
-    "commit": "f8e7d9c86bead3a0f778bbff5c2b4b15fc5227f1",
-    "ref": "f8e7d9c86bead3a0f778bbff5c2b4b15fc5227f1",
+    "commit": "19eb85dfdaf05a6db3f36e5108464f2471b81a67",
+    "ref": "19eb85dfdaf05a6db3f36e5108464f2471b81a67",
     "url": "https://git.waozi.xyz/ziranlang/ziran.git"
   }
 }

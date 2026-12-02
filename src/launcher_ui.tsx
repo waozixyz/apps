@@ -17,8 +17,7 @@ import {
     AppLauncherReplace,
     AppLauncherResult,
     AppLauncherState,
-    NewSnapshot,
-    AppLauncherHasCards
+    NewSnapshot
 } from "launcher";
 import { CopyCString } from "std/c_string";
 import { TextUntilNul } from "std/text_buffer";
@@ -223,8 +222,9 @@ export function AppLauncherScreen(
                 />;
             }
             let input: NativeTextField.Input = state.focused ? nativeInit<NativeTextField.Input>({}) : nativeDeref(props_ref).input;
-            if (AppLauncherHasCards(props) && state.count > 0n) {
-                nativeDeref(result_ref).ran = nativeDeref(props_ref).cards(
+            const cards = nativeDeref(props_ref).cards;
+            if (cards !== null && state.count > 0n) {
+                nativeDeref(result_ref).ran = cards(
                     nativeDeref(props_ref).context,
                     nativeSlice(nativeDeref(state).visible, 0n, nativeDeref(state).count),
                     nativeDeref(result_ref).cards_bounds,

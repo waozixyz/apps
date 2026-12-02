@@ -4,7 +4,7 @@ module_roots = ["src", "ui", "fixtures"]
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "f8e7d9c86bead3a0f778bbff5c2b4b15fc5227f1"
+ref = "19eb85dfdaf05a6db3f36e5108464f2471b81a67"
 
 [exports]
 game_hud = "src/game_hud.zi"

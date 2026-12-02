@@ -18,7 +18,6 @@ import {
     AppsAct,
     AppsCardAt,
     AppsIconAt,
-    AppsCardPresent,
     AppsActionProps,
     AppsConsoleDownload,
     AppsConsoleDownloads,
@@ -93,7 +92,7 @@ import { AppsLabel } from "words";
 
 export function AppsMenuView(session: Session, scale: float32, language: string): void {
     let card = AppsFind(State.menu_id);
-    if (!AppsCardPresent(card) || card.disabled) {
+    if (card === null || card.disabled) {
         nativeSet(State.menu_id, 0n, u8(0n));
         return;
     }
@@ -332,7 +331,7 @@ export function AppsPropertiesView(
                         nativeSet(nativeRef(State.icon_scroll), grid.scroll_offset);
 
                         for (let index = s32(0n); index < count; index += s32(1)) {
-                            let choice = AppsIconAt(index);
+                            let choice = AppsIconAt(index)!;
                             let chosen =
                                 TextUntilNul(nativeSlice(choice.id)) ===
                                 TextUntilNul(nativeSlice(State.properties_icon));
@@ -718,11 +717,11 @@ function AppsDownloadContents(
         for (let index = s32(0n); index < card.download_count; index += s32(1)) {
             let size = NewSize();
             let label: Vec<u8> = NewByteBuffer();
-            BuilderPrint(nativeRef(label), "%", TextUntilNul(nativeSlice(item.title)));
-            if (item.dependency) {
+            BuilderPrint(nativeRef(label), "%", TextUntilNul(nativeSlice(nativePtrDeref(item!).title)));
+            if (nativePtrDeref(item!).dependency) {
                 BuilderPrint(nativeRef(label), " (%)", AppsLabel(language, "download_dependency"));
             }
-            if (AppsSize(item.bytes, nativeSlice(size))) {
+            if (AppsSize(nativePtrDeref(item!).bytes, nativeSlice(size))) {
                 BuilderPrint(nativeRef(label), " · %", TextUntilNul(nativeSlice(size)));
             }
             let text = NewText();
@@ -739,7 +738,7 @@ function AppsDownloadContents(
                 }}
             />;
             y = y + line;
-            item = item.next;
+            item = nativePtrDeref(item!).next;
         }
         y = y + gap;
     }
@@ -911,7 +910,7 @@ export function AppsDialogView(
     }
     let card = AppsFind(State.dialog_id);
     if (
-        !AppsCardPresent(card) ||
+        card === null ||
         card.disabled ||
         (!State.download_fresh &&
             (AppKey() === 256n || AppKey() === 27n || (State.cover_grid && AppKey() === 290n)))
@@ -1028,7 +1027,7 @@ export function AppsTitleView(
     language: string
 ): void {
     let card = AppsFind(State.title_id);
-    if (!AppsCardPresent(card) || card.disabled) {
+    if (card === null || card.disabled) {
         nativeSet(State.title_id, 0n, 0n);
         return;
     }
@@ -1316,7 +1315,7 @@ export function AppsConsoleView(
     let visible = NewVisible();
     let count: s32 = s32(0);
     for (let index = s32(0n); index < s32(State.cards.count); index += s32(1)) {
-        const candidate = AppsCardAt(index);
+        const candidate = AppsCardAt(index)!;
         if (
             TextUntilNul(nativeSlice(candidate.cover.action)) !== "internal" &&
             !TextHasSuffix(TextUntilNul(nativeSlice(candidate.id)), "-editor")
@@ -1382,7 +1381,7 @@ export function AppsConsoleView(
         activated = State.cover_state.selected;
     }
     for (let index = s32(0n); index < count; index += s32(1)) {
-        let card = AppsCardAt(nativeAt(visible, index));
+        let card = AppsCardAt(nativeAt(visible, index))!;
         let focused = index === selected_index;
         let x = center - width * 0.5 + (float32(index) - State.cover_state.position) * stride;
         if (x + width < bounds.x || x > bounds.x + bounds.width) {
@@ -1591,7 +1590,7 @@ export function AppsConsoleView(
         }
     }
     if (activated >= 0n) {
-        let card = AppsCardAt(nativeAt(visible, activated));
+        let card = AppsCardAt(nativeAt(visible, activated))!;
         if (!card.disabled) {
             AppsConsoleOpen(card);
         }
@@ -1627,7 +1626,7 @@ export function AppsConsoleView(
                     }}
                 />;
             }
-            let marker = AppsCardAt(nativeAt(visible, index));
+            let marker = AppsCardAt(nativeAt(visible, index))!;
             let marker_art = wide
                 ? TextUntilNul(nativeSlice(marker.cover.landscape))
                 : TextUntilNul(nativeSlice(marker.cover.portrait));
@@ -1705,7 +1704,7 @@ export function AppsConsoleView(
                 }
             }
             if (!handled && PointInBounds(gesture.x, gesture.y, focused_action)) {
-                let card = AppsCardAt(nativeAt(visible, State.cover_state.selected));
+                let card = AppsCardAt(nativeAt(visible, State.cover_state.selected))!;
                 if (!card.disabled && focused_action_enabled) {
                     if (!card.on_device || !card.installed) {
                         AppsConsoleDownload(card);
@@ -1730,7 +1729,7 @@ export function AppsConsoleView(
                         nativeAt(frames, index).width > 0.0 &&
                         PointInBounds(gesture.x, gesture.y, nativeAt(frames, index))
                     ) {
-                        let card = AppsCardAt(nativeAt(visible, index));
+                        let card = AppsCardAt(nativeAt(visible, index))!;
                         if (!card.disabled) {
                             if (index === selected_index) {
                                 AppsConsoleOpen(card);
@@ -1802,7 +1801,7 @@ export function AppsFrameView(): boolean {
     if (State.cover_mode && !State.icon_mode && !State.cover_grid) {
         let cover_items = NewCoverItems();
         for (let index = s32(0n); index < s32(State.cards.count); index += s32(1)) {
-            let card = AppsCardAt(index);
+            let card = AppsCardAt(index)!;
             let action = TextUntilNul(nativeSlice(card.cover.action));
             nativeSet(cover_items, index, nativeInit<NativeCarousel.CarouselItem>({
                 label: TextUntilNul(nativeSlice(card.title)),
@@ -1851,7 +1850,7 @@ export function AppsFrameView(): boolean {
             />
         );
         if (entered >= 0n) {
-            let card = AppsCardAt(entered);
+            let card = AppsCardAt(entered)!;
             if (
                 TextUntilNul(nativeSlice(card.cover.action)) === "buy" &&
                 AppsSupported(card, NativeRules.APPS_INSTALL)
@@ -2101,7 +2100,7 @@ function AppsCardGrid(
         />;
     }
     for (let index = s32(0n); index < s32(State.cards.count); index += s32(1)) {
-        let card = AppsCardAt(index);
+        let card = AppsCardAt(index)!;
         let position = index;
         let section_y: float32 = float32(0);
         if (State.icon_mode && State.has_section_break && index >= State.section_break) {
