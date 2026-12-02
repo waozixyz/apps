@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Align the checked toolchain with Kryon’s clipboard lifetime fix.
+
 - Pin Ziran 19eb85df and express launcher callback, indexed card and download-pointer contracts in typed UI callers.
 
 - Pin Ziran 0.10.7 (`f8e7d9c8`) for reproducible TSX controller bundles.
