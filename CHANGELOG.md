@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+- Pin Ziran 0.10.7 (`f8e7d9c8`) for reproducible TSX controller bundles.
+
 - Use the shared Kryon package with the Android download registration export.
 
 - Pin Ziran a8a04f96 and Kryon 34e7b715.
