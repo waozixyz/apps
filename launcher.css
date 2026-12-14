@@ -71,6 +71,7 @@
 }
 .apps-launcher button.apps-open {
   min-width: 0;
+  text-transform: none;
   min-height: 92px;
   flex-direction: column;
   gap: 7px;
@@ -88,7 +89,13 @@
   min-height: 62px;
   padding: 8px 13px;
 }
+.apps-list .apps-name {
+  flex: 1;
+  min-width: 0;
+  text-align: left;
+}
 .apps-name {
+  text-transform: none;
   color: var(--mui-text);
   text-align: center;
 }

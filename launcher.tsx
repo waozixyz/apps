@@ -149,7 +149,7 @@ export function Apps(props: {
             prefix: props.prefix + "open-",
             rowClass: "apps-row",
             buttonClass: "mui-text apps-open",
-            style: props.grid ? "width:" + (width - 2) + "px" : undefined,
+            style: "width:" + Math.max(1, width - 2) + "px",
             cellClass: "mui-card mui-card-outlined apps-cell",
             cellStyle: "width:" + width + "px",
             cellState: props.cellState,
