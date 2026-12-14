@@ -1,39 +1,8 @@
-[package]
-name = "Apps"
-module_roots = ["src", "ui", "fixtures"]
+[app]
+id = "apps"
+source = "app.tsx"
 
-[toolchain]
-git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "1dbfa1ad7b10a3c713f0b24de1d85bacd916de4e"
-
-[exports]
-game_hud = "src/game_hud.zi"
-"tsx/game_hud" = "src/game_hud_ui.tsx"
-appearance = "src/appearance.zi"
-protocol = "src/protocol.zi"
-catalog = "src/catalog.zi"
-tree = "src/tree.zi"
-host = "src/host.zi"
-preparation = "src/preparation.zi"
-controller = "src/controller.zi"
-connection = "src/connection.zi"
-words = "ui/words.zi"
-remote_catalog = "src/remote_catalog.zi"
-launcher = "src/launcher.zi"
-"tsx/launcher" = "src/launcher_ui.tsx"
-"tsx/connection" = "src/connection_ui.tsx"
-node_types = "src/node_types.zi"
-node_app = "src/node_app.zi"
-node_codec = "src/node_codec.zi"
-
-[dependencies.kryon]
-git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "b079748e437290a704efb71f13a89b8e6a983399"
-
-[dependencies.crypto]
-git = "https://git.waozi.xyz/ziranlang/crypto.git"
-ref = "b650c1444b99a672d78b5c1a54f7026b345c1dfe"
-
-[dependencies.mesh_client]
-git = "https://git.waozi.xyz/ziranlang/mesh-client.git"
-ref = "490dd3045692711d9cf9dbcd469078f470f4c6d6"
+[dependencies]
+"ziran/app" = "latest"
+"ziran/i18n" = "latest"
+"ziran/mui" = "latest"

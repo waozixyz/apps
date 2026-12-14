@@ -1,5 +1,4 @@
 /build/
 /backup/
 /ziran.local.toml
-__pycache__/
-/work/
+/modules/
