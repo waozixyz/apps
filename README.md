@@ -1,7 +1,7 @@
 # Apps
 
-Apps provides an embeddable launcher and a standalone Android application. It lives beside its hosts in the Ziran
-checkout. The host supplies the exact visible catalog, stable IDs, localized
+Apps provides an embeddable launcher and a standalone Android application. It lives beside its hosts in
+`Projects/waozi`. The host supplies the exact visible catalog, stable IDs, localized
 names, artwork, layout and routing. The shared components perform no app discovery, routing,
 storage, account lookup or network access.
 
@@ -26,6 +26,6 @@ Importing `tiles` alone does not pull in the full launcher or its stylesheet.
 The standalone [Android host](app.tsx) lists installed copies of Habits,
 Practice, Lumi, Diary and Entity using their system launcher entries. It opens them
 as separate applications. Only the host requests package visibility.
-In this source checkout run `../../../ziran install` in `apps/waozi/apps`, then
-`../../../ziran link ziran/app "$PWD/../../../modules/app"` for Android launcher discovery.
-Build from the SDK root with `sh apps/waozi/apps/android/build.sh build`.
+In this source checkout run `../../ziran/ziran install` in `../waozi/apps`, then
+`../../ziran/ziran link ziran/app "$PWD/../../ziran/modules/app"` for Android launcher discovery.
+Build from the SDK root with `sh ../waozi/apps/android/build.sh build`.
