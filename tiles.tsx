@@ -10,6 +10,7 @@ export interface TileGesture {
   onPointerUp: (event: PointerEvent) => void;
   onPointerCancel: () => void;
   onClick: (event: ClickEvent) => void;
+  onContextMenu?: (event: PointerEvent) => boolean;
   onKeyDown?: (event: KeyEvent) => boolean;
 }
 
@@ -44,6 +45,7 @@ export function appTiles(props: {
         onPointerMove={gesture?.onPointerMove}
         onPointerUp={gesture?.onPointerUp}
         onPointerCancel={gesture?.onPointerCancel}
+        onContextMenu={gesture?.onContextMenu}
         onKeyDown={gesture?.onKeyDown}
         onClick={gesture === undefined ? () => props.open(item.id) : gesture.onClick}
       >
