@@ -3,9 +3,28 @@
   "name": "waozi/apps",
   "description": "Host-configured Apps launcher, catalog sections and action tiles for Waozi applications.",
   "entries": {
-    "catalog": { "source": "catalog.ts", "kind": "library" },
-    "tiles": { "source": "tiles.tsx", "kind": "library" },
-    "launcher": { "source": "launcher.tsx", "kind": "library" }
+    "catalog": {
+      "source": "catalog.ts",
+      "kind": "library"
+    },
+    "tiles": {
+      "source": "tiles.tsx",
+      "kind": "library"
+    },
+    "launcher": {
+      "source": "launcher.tsx",
+      "kind": "library"
+    },
+    "artwork": {
+      "source": "artwork.tsx",
+      "kind": "library"
+    }
   },
-  "dependencies": {}
+  "dependencies": {},
+  "assets": [
+    "assets/habits.png",
+    "assets/practice.png",
+    "assets/diary.png",
+    "assets/lumi.png"
+  ]
 }
