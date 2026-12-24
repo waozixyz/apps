@@ -5,6 +5,7 @@ import { appRows } from "./catalog";
 /** A host that drags or holds tiles takes over the pointer and the click of
  * a tile; opening the app is then its decision. */
 export interface TileGesture {
+  pointerYields?: () => boolean;
   onPointerDown: (event: PointerEvent) => void;
   onPointerMove: (event: PointerEvent) => false | void;
   onPointerUp: (event: PointerEvent) => void;
@@ -41,6 +42,7 @@ export function appTiles(props: {
         className={props.buttonClass}
         style={props.style}
         aria-label={item.name}
+        pointerYields={gesture?.pointerYields}
         onPointerDown={gesture?.onPointerDown}
         onPointerMove={gesture?.onPointerMove}
         onPointerUp={gesture?.onPointerUp}
