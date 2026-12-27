@@ -12,13 +12,13 @@
     ],
     "types": [],
     "paths": {
-      "ziran/*": ["../../ziran/modules/*"]
+      "ziran/*": ["../../ziran/ziran/modules/*"]
     }
   },
   "include": [
     "**/*.ts",
     "**/*.tsx",
-    "../../ziran/types/ziran-core.d.ts"
+    "../../ziran/ziran/types/ziran-core.d.ts"
   ],
   "exclude": [
     "modules",
