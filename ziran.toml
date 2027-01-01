@@ -5,7 +5,7 @@ source = "app.tsx"
 [dependencies]
 "ziran/app" = "3bdeacced203c5457c2e40cb97b7bf3c39714ae7"
 "ziran/i18n" = "a7278c98e16d798fa79d3c6dc8823c2283a5e463"
-"ziran/mui" = "57e542b5a168d8cd38da2e539cf1cb1ef690e75d"
+"ziran/mui" = "85bb77329bd206fdaa449e9ce1cc64056584bcf5"
 
 [sources]
 "ziran/app" = "../../ziran/ziran/modules/app"
